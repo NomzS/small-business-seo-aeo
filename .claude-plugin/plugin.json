@@ -1,0 +1,14 @@
+{
+  "name": "small-business-seo-aeo",
+  "displayName": "Small Business SEO & AEO",
+  "version": "1.0.0",
+  "description": "Honest, plain-English SEO and AI-search (AEO) advisor for small businesses: diagnose, prioritize, fix, measure. Primary-sourced, no ranking promises, optional passive audit script.",
+  "author": {
+    "name": "Widoczni Fachowcy",
+    "url": "https://widocznifachowcy.pl"
+  },
+  "homepage": "https://github.com/NomzS/small-business-seo-aeo#readme",
+  "repository": "https://github.com/NomzS/small-business-seo-aeo",
+  "license": "MIT",
+  "keywords": ["seo", "aeo", "local-seo", "small-business", "google-search-console", "google-business-profile", "ai-search", "robots-txt"]
+}

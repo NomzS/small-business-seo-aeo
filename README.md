@@ -35,33 +35,48 @@ See full sample conversations (using clearly fictional businesses) in [`examples
 
 ## Installation
 
-### Option 1: Claude Code (Global or Project)
+### Option 1: Claude Code plugin (recommended)
+
+In Claude Code, run:
+
+```
+/plugin install small-business-seo-aeo --marketplace NomzS/small-business-seo-aeo
+```
+
+On older Claude Code versions, use two steps:
+
+```
+/plugin marketplace add NomzS/small-business-seo-aeo
+/plugin install small-business-seo-aeo@small-business-seo-aeo
+```
+
+### Option 2: Copy the skill folder (Claude Code)
 
 **Personal (available in all projects):**
 
 ```bash
 git clone https://github.com/NomzS/small-business-seo-aeo.git
 mkdir -p ~/.claude/skills
-cp -r small-business-seo-aeo/small-business-seo-aeo ~/.claude/skills/small-business-seo-aeo
+cp -r small-business-seo-aeo/skills/small-business-seo-aeo ~/.claude/skills/small-business-seo-aeo
 ```
 
 **Project-specific (shared with a repo):**
 
 ```bash
 mkdir -p .claude/skills
-cp -r path/to/small-business-seo-aeo/small-business-seo-aeo .claude/skills/small-business-seo-aeo
+cp -r path/to/small-business-seo-aeo/skills/small-business-seo-aeo .claude/skills/small-business-seo-aeo
 ```
 
 Claude Code automatically discovers `~/.claude/skills/small-business-seo-aeo/SKILL.md` (and `.claude/skills/small-business-seo-aeo/SKILL.md`) via its frontmatter, or you can invoke it directly with `/small-business-seo-aeo`.
 
-### Option 2: Claude.ai (ZIP Upload)
+### Option 3: Claude.ai (ZIP Upload)
 
 Custom Skills on `claude.ai` require a plan that supports Skills (Pro, Max, Team, or Enterprise) and **Code execution and file creation** enabled in your account settings.
 
 1. Package the skill folder into a `.zip` file so `SKILL.md` is at the root of the archive (avoid double-nested folders):
    ```bash
-   cd small-business-seo-aeo
-   zip -r ../small-business-seo-aeo.zip SKILL.md references/ scripts/
+   cd skills/small-business-seo-aeo
+   zip -r ../../small-business-seo-aeo.zip SKILL.md references/ scripts/
    ```
 2. Open [claude.ai](https://claude.ai) → **Settings** → **Capabilities** (or **Features** / **Customize**, depending on your current UI) → **Skills**.
 3. Ensure **Code execution and file creation** is turned on.
@@ -72,11 +87,11 @@ Custom Skills on `claude.ai` require a plan that supports Skills (Pro, Max, Team
 
 ## Optional Passive Audit Script
 
-The skill bundles a zero-dependency Python 3 script at [`small-business-seo-aeo/scripts/quick_audit.py`](small-business-seo-aeo/scripts/quick_audit.py):
+The skill bundles a zero-dependency Python 3 script at [`skills/small-business-seo-aeo/scripts/quick_audit.py`](skills/small-business-seo-aeo/scripts/quick_audit.py):
 
 ```bash
-python3 small-business-seo-aeo/scripts/quick_audit.py --help
-python3 small-business-seo-aeo/scripts/quick_audit.py https://example.com
+python3 skills/small-business-seo-aeo/scripts/quick_audit.py --help
+python3 skills/small-business-seo-aeo/scripts/quick_audit.py https://example.com
 ```
 
 - **Standard library only** (Python 3.9+ — no `pip install` required).
@@ -101,26 +116,30 @@ python3 -m unittest discover -s small-business-seo-aeo/scripts -p "test_*.py" -v
 
 ```text
 .
+├── .claude-plugin/
+│   ├── plugin.json
+│   └── marketplace.json
 ├── README.md
 ├── LICENSE
 ├── examples/
 │   ├── 01-local-plumber-not-in-google.md
 │   └── 02-small-b2b-aeo-audit.md
-└── small-business-seo-aeo/
-    ├── SKILL.md
-    ├── references/
-    │   ├── indexing-crawl.md
-    │   ├── on-page.md
-    │   ├── local-seo.md
-    │   ├── technical-speed.md
-    │   ├── structured-data.md
-    │   ├── aeo-ai-search.md
-    │   ├── links-mentions.md
-    │   ├── measurement.md
-    │   └── checklist.md
-    └── scripts/
-        ├── quick_audit.py
-        └── test_quick_audit.py
+└── skills/
+    └── small-business-seo-aeo/
+        ├── SKILL.md
+        ├── references/
+        │   ├── indexing-crawl.md
+        │   ├── on-page.md
+        │   ├── local-seo.md
+        │   ├── technical-speed.md
+        │   ├── structured-data.md
+        │   ├── aeo-ai-search.md
+        │   ├── links-mentions.md
+        │   ├── measurement.md
+        │   └── checklist.md
+        └── scripts/
+            ├── quick_audit.py
+            └── test_quick_audit.py
 ```
 
 ## Contributing

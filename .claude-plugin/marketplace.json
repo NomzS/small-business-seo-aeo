@@ -1,0 +1,18 @@
+{
+  "name": "small-business-seo-aeo",
+  "owner": {
+    "name": "Widoczni Fachowcy",
+    "url": "https://widocznifachowcy.pl"
+  },
+  "metadata": {
+    "description": "Small Business SEO & AEO skill for Claude Code"
+  },
+  "plugins": [
+    {
+      "name": "small-business-seo-aeo",
+      "version": "1.0.0",
+      "source": "./",
+      "description": "Honest, plain-English SEO and AI-search (AEO) advisor for small businesses."
+    }
+  ]
+}
